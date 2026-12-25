@@ -10,8 +10,8 @@
   <rect width="800" height="480" rx="20" fill="url(#bg)"/>
   <circle cx="680" cy="90" r="130" fill="#5eead4" opacity="0.12"/>
   <circle cx="110" cy="400" r="140" fill="#818cf8" opacity="0.10"/>
-  <rect x="64" y="56" width="672" height="312" rx="16" fill="#0f172a" fill-opacity="0.78" stroke="#5eead4" stroke-opacity="0.35" stroke-width="2"/>
-  <circle cx="92" cy="82" r="6" fill="#ef4444"/><circle cx="112" cy="82" r="6" fill="#f59e0b"/><circle cx="132" cy="82" r="6" fill="#10b981"/>
+  <rect x="64" y="84" width="672" height="312" rx="16" fill="#0f172a" fill-opacity="0.78" stroke="#5eead4" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="92" cy="110" r="6" fill="#ef4444"/><circle cx="112" cy="110" r="6" fill="#f59e0b"/><circle cx="132" cy="110" r="6" fill="#10b981"/>
   
   <rect x="110" y="128" width="220" height="200" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
   <circle cx="220" cy="200" r="44" fill="none" stroke="url(#ac)" stroke-width="6"/>
@@ -23,7 +23,4 @@
   <rect x="386" y="220" width="230" height="14" rx="7" fill="#818cf8"/>
   <rect x="366" y="272" width="320" height="54" rx="10" fill="#1e293b"/>
   <rect x="386" y="292" width="150" height="14" rx="7" fill="#5eead4"/>
-
-  <text x="88" y="422" font-family="'Segoe UI',Arial,sans-serif" font-size="24" font-weight="800" fill="#f8fafc">Teknoloji Altyapısı &amp; Bulut</text>
-  <text x="88" y="450" font-family="'Segoe UI',Arial,sans-serif" font-size="14" fill="#94a3b8">Ölçeklenebilir, güvenli ve entegre sistemler</text>
 </svg>
