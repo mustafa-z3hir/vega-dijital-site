@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>503 - Hizmet Kullanılamıyor | Vega Dijital</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        footer {
+            margin-top: 0;
+        }
+
+        .error-page {
+            background: #09213d;
+            min-height: auto;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(13, 202, 240, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(13, 202, 240, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 60px 60px;
+            }
+        }
+
+        .error-page::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(13, 202, 240, 0.08) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .error-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .error-number {
+            font-size: clamp(100px, 20vw, 180px);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #0dcaf0, #1d2b41, #fcbb5a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 40px rgba(13, 202, 240, 0.3));
+            animation: numberGlow 3s ease-in-out infinite;
+            letter-spacing: -8px;
+        }
+
+        @keyframes numberGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 30px rgba(13, 202, 240, 0.2));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 60px rgba(13, 202, 240, 0.5));
+            }
+        }
+
+        .error-icon-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid rgba(13, 202, 240, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            position: relative;
+            animation: ringRotate 8s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            from {
+                border-color: rgba(13, 202, 240, 0.2) rgba(252, 187, 90, 0.5) rgba(13, 202, 240, 0.2) rgba(13, 202, 240, 0.2);
+            }
+
+            to {
+                border-color: rgba(13, 202, 240, 0.2) rgba(13, 202, 240, 0.2) rgba(252, 187, 90, 0.5) rgba(13, 202, 240, 0.2);
+            }
+        }
+
+        .error-icon-ring i {
+            font-size: 2.5rem;
+            color: #0dcaf0;
+        }
+
+        .error-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+
+            background: linear-gradient(270deg,
+                    #0dcaf0,
+                    #fcbb5a,
+                    #1d2b41,
+                    #0dcaf0);
+            background-size: 300% 300%;
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+
+        .error-subtitle {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            max-width: 480px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .error-divider {
+            width: 60px;
+            height: 3px;
+            background: #0dcaf0;
+            margin: 1rem auto 1.5rem;
+            border-radius: 2px;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-error-primary {
+            background: #0dcaf0;
+            color: #09213d;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(13, 202, 240, 0.3);
+        }
+
+        .btn-error-primary:hover {
+            background: #09b2d4;
+            color: #09213d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(13, 202, 240, 0.5);
+        }
+
+        .btn-error-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-error-secondary:hover {
+            border-color: #0dcaf0;
+            color: #0dcaf0;
+            transform: translateY(-2px);
+        }
+
+        .quick-links-title {
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .quick-link-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(13, 202, 240, 0.15);
+            color: #94a3b8;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .quick-link-chip:hover {
+            background: rgba(13, 202, 240, 0.1);
+            border-color: rgba(13, 202, 240, 0.4);
+            color: #0dcaf0;
+            transform: translateY(-1px);
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page loader -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-box">
+            <div class="loader-logo loaderLogoPulse loaderLogoFloat">
+                <img src="img/logo-b.svg" alt="Vega Dijital">
+            </div>
+            <div class="loader-percent"><span id="loaderPercent">0</span>%</div>
+            <div class="loader-bar">
+                <div id="loaderBarFill" class="loader-bar-fill"></div>
+            </div>
+            <div class="loader-text">Yükleniyor...</div>
+        </div>
+    </div>
+
+    <section class="error-page" id="errorSection">
+        <div class="container error-content">
+            <div class="error-icon-ring"><i class="bi bi-server"></i></div>
+            <div class="error-number">503</div>
+            <div class="error-divider"></div>
+            <h1 class="error-title">Vega Dijital</h1>
+            <h1 class="error-title">Hizmet Kullanılamıyor</h1>
+            <p class="error-subtitle">Hizmet geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.</p>
+            <div class="error-actions">
+                <a href="home.html" class="btn-error-primary"><i class="bi bi-house-fill"></i> Ana Sayfaya Dön</a>
+            </div>
+        </div>
+    </section>
+    <script>
+
+        const section = document.getElementById('errorSection');
+        const colors = ['rgba(13,202,240,0.5)', 'rgba(252,187,90,0.4)', 'rgba(255,255,255,0.3)'];
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div'); p.className = 'particle';
+            const size = Math.random() * 6 + 2;
+            p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${Math.random() * 15 + 10}s;animation-delay:${Math.random() * 10}s;`;
+            section.appendChild(p);
+        }
+    </script>
+
+    <footer class="py-5 text-white" style="background:#1f2f4a;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-logo-area mb-3">
+                        <img src="img/logo-b.svg"
+                            alt="Vega Dijital Logo" class="footer-logo mb-3">
+                    </div>
+                    <p class="text-secondary small">
+                        Vega Dijital, kurumsal ERP çözümleri, özel yazılım geliştirme ve dijital dönüşüm süreçlerinde
+                        işletmenizin
+                        en güvenilir teknoloji ortağıdır.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="fw-bold mb-3 footer-heading">Bizi Tanıyın</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="hakkimizda/index.html">Hakkımızda</a></li>
+                        <li><a href="hakkimizda/vega-dijital-donusum-ofisi.html">Vega Dijital Dönüşüm Ofisi</a></li>
+                        <li><a href="hakkimizda/dijital-donusum-yaklasimimiz.html">Dijital Dönüşüm Yaklaşımımız</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3 footer-heading">Çözümlerimiz</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="urunler/masraf-pdks.html">Masraf & PDKS</a></li>
+                        <li><a href="urunler/b2b-business-to-business.html">B2B (Business to Business)</a></li>
+                        <li><a href="urunler/vega-core-erp.html">Vega Core ERP Sistemine Yönelik Çözümler</a></li>
+                        <li><a href="urunler/vega-enterprise-erp.html">Vega Enterprise ERP Sistemine Yönelik Çözümler</a></li>
+                        <li><a href="urunler/smart-depo-yonetim-sistemi.html">Vega Depo Yönetim Sistemi</a></li>
+                        <li><a href="urunler/report-center.html">Report Center</a></li>
+                        <li><a href="urunler/vega-crm.html">Vega CRM</a></li>
+                        <li><a href="urunler/pm-process-management.html">PM (Process Management)</a></li>
+                        <li><a href="urunler/vega-kep-ik.html">Vega KEP İK</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3 footer-heading">Dijital Dönüşümün 6 Boyutu</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="dijital-donusum/pazarlamanin-dijital-donusumu.html">Pazarlamanın Dijital
+                                Dönüşümü</a></li>
+                        <li><a href="dijital-donusum/sureclerin-dijital-donusumu.html">Süreçlerin Dijital Dönüşümü</a>
+                        </li>
+                        <li><a href="dijital-donusum/insanin-donusumu.html">İnsanın Dönüşümü</a></li>
+                        <li><a href="dijital-donusum/stratejinin-dijital-donusumu.html">Stratejinin Dijital Dönüşümü</a>
+                        </li>
+                        <li><a href="dijital-donusum/teknoloji-altyapisinin-donusumu.html">Teknoloji Altyapısının
+                                Dönüşümü</a></li>
+                        <li><a href="dijital-donusum/calistaylar-ve-fikir-atolyeleri.html">Çalıştaylar ve Fikir
+                                Atölyeleri</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="fw-bold mb-3 footer-heading">İletişim</h5>
+                    <ul class="list-unstyled footer-contact small text-secondary">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt-fill text-info me-2"></i>
+                            Örnek Mahallesi, Teknoloji Cad. No:1, Kat:1-5, Şişli/İstanbul
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope-fill text-info me-2"></i>
+                            <a href="mailto:info@vegadijital.com"
+                                class="text-secondary d-inline">info@vegadijital.com</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill text-info me-2"></i>
+                            +90 (212) 000 00 00
+                        </li>
+                    </ul>
+                    <div class="footer-social-icons d-flex gap-3 mt-3 flex-wrap">
+                        <a href="https://www.instagram.com/vegadijital/" target="_blank"
+                            class="social-icon si-instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://x.com/vegadijital" target="_blank" class="social-icon si-x"
+                            title="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.facebook.com/vegadijital" target="_blank" class="social-icon si-facebook"
+                            title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.linkedin.com/company/vega-dijital/" target="_blank"
+                            class="social-icon si-linkedin" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://www.youtube.com/@vegadijital" target="_blank" class="social-icon si-youtube"
+                            title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row mt-5 pt-3 border-top border-secondary border-opacity-25">
+                <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <p class="text-secondary small mb-0">© Tüm hakları saklıdır. – Vega Dijital, Türkiye</p>
+                    <div class="d-flex gap-3">
+                        <a href="cerez-politikasi.html" class="text-secondary small text-decoration-none">Çerez
+                            Politikası</a>
+                        <a href="kvkk-aydinlatma-metni.html" class="text-secondary small text-decoration-none">K.V.K.K.
+                            Aydınlatma
+                            Metni</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Yukarı çık butonu -->
+    <button id="scrollToTop" class="scroll-to-top" title="Yukarı Çık">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            scrollToTopBtn.classList.toggle('visible', window.scrollY > 200);
+        });
+        scrollToTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const duration = 3000;
+            const startPosition = window.scrollY;
+            const startTime = performance.now();
+
+            function animate(currentTime) {
+                const timeElapsed = currentTime - startTime;
+                const run = easeInOutQuad(timeElapsed, startPosition, -startPosition, duration);
+                window.scrollTo(0, run);
+                if (timeElapsed < duration) requestAnimationFrame(animate);
+            }
+
+            function easeInOutQuad(t, b, c, d) {
+                t /= d / 2;
+                if (t < 1) return c / 2 * t * t + b;
+                t--;
+                return -c / 2 * (t * (t - 2) - 1) + b;
+            }
+
+            requestAnimationFrame(animate);
+        });
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("loader");
+            const percent = document.getElementById("loaderPercent");
+            const bar = document.getElementById("loaderBarFill");
+
+            let value = 0;
+
+            const interval = setInterval(() => {
+                value += 3;
+
+                if (value >= 100) {
+                    value = 100;
+                    percent.textContent = value;
+                    bar.style.width = value + "%";
+
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loader.classList.add("hide");
+
+                        loader.addEventListener("transitionend", () => {
+                            AOS.init({
+                                once: false,
+                                mirror: true,
+                                offset: 120,
+                                duration: 800
+                            });
+
+                            AOS.refresh();
+
+                        }, { once: true });
+
+                    }, 500);
+
+                    return;
+                }
+
+                percent.textContent = value;
+                bar.style.width = value + "%";
+
+            }, 25);
+        });
+    </script>
+</body>
+
+</html>

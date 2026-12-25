@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vega CRM - Vega Dijital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <!-- Sayfa yüklenirken gösterilen yükleme göstergesi -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-box">
+      <div class="loader-logo loaderLogoPulse loaderLogoFloat">
+        <img src="../img/logo-b.svg" alt="Vega Dijital">
+      </div>
+      <div class="loader-percent"><span id="loaderPercent">0</span>%</div>
+      <div class="loader-bar"><div id="loaderBarFill" class="loader-bar-fill"></div></div>
+      <div class="loader-text">Yükleniyor...</div>
+    </div>
+  </div>
+
+  <!-- Üst navigasyon menüsü -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid px-4">
+      <a href="../home.html" class="d-flex align-items-center text-decoration-none">
+        <div class="logo-wheel-only">
+          <img src="../img/logo.svg" alt="Vega Logo">
+        </div>
+        <div class="logo-text-only">
+          <img src="../img/logo-b.svg" alt="Vega Dijital">
+        </div>
+      </a>
+      <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="../home.html" class="nav-link">Ana Sayfa</a></li>
+          <li class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Hakkımızda</a>
+            <ul class="dropdown-menu">
+              <li><a href="../hakkimizda/index.html" class="dropdown-item">Vega Dijital Hakkında</a></li>
+              <li><a href="../hakkimizda/vega-dijital-donusum-ofisi.html" class="dropdown-item">Vega Dijital Dönüşüm Ofisi</a></li>
+              <li><a href="../hakkimizda/dijital-donusum-yaklasimimiz.html" class="dropdown-item">Dijital Dönüşüm Yaklaşımımız</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Ürünler</a>
+            <ul class="dropdown-menu">
+              <li><a href="index.html" class="dropdown-item">Tüm Ürünler</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a href="masraf-pdks.html" class="dropdown-item">Masraf & PDKS</a></li>
+              <li><a href="b2b-business-to-business.html" class="dropdown-item">B2B</a></li>
+              <li><a href="vega-crm.html" class="dropdown-item">Vega CRM</a></li>
+              <li><a href="pm-process-management.html" class="dropdown-item">PM (Process Management)</a></li>
+              <li><a href="smart-depo-yonetim-sistemi.html" class="dropdown-item">Vega Depo Yönetim Sistemi</a></li>
+              <li><a href="report-center.html" class="dropdown-item">Report Center</a></li>
+              <li><a href="vega-kep-ik.html" class="dropdown-item">Vega KEP İK</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a href="vega-core-erp.html" class="dropdown-item">Vega Core ERP Çözümleri</a></li>
+              <li><a href="vega-enterprise-erp.html" class="dropdown-item">Vega Enterprise ERP Çözümleri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Dijital Dönüşüm</a>
+            <ul class="dropdown-menu">
+              <li><a href="../dijital-donusum/index.html" class="dropdown-item">Dijital Dönüşümün 6 Boyutu</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a href="../dijital-donusum/pazarlamanin-dijital-donusumu.html" class="dropdown-item">Pazarlamanın Dijital Dönüşümü</a></li>
+              <li><a href="../dijital-donusum/sureclerin-dijital-donusumu.html" class="dropdown-item">Süreçlerin Dijital Dönüşümü</a></li>
+              <li><a href="../dijital-donusum/insanin-donusumu.html" class="dropdown-item">İnsanın Dönüşümü</a></li>
+              <li><a href="../dijital-donusum/stratejinin-dijital-donusumu.html" class="dropdown-item">Stratejinin Dijital Dönüşümü</a></li>
+              <li><a href="../dijital-donusum/teknoloji-altyapisinin-donusumu.html" class="dropdown-item">Teknoloji Altyapısının Dönüşümü</a></li>
+              <li><a href="../dijital-donusum/calistaylar-ve-fikir-atolyeleri.html" class="dropdown-item">Çalıştaylar ve Fikir Atölyeleri</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="../blog/index.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="../iletisim/index.html" class="nav-link">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sayfa başlığı ve tanıtım bölümü -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8" data-aos="fade-right">
+          <h1 class="page-hero-title">Vega CRM</h1>
+          <hr class="page-hero-hr">
+          <p class="page-hero-subtitle">Müşteri İlişkilerinde Geleceği Yönetin, Bugünü Kazanın!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sayfa navigasyon yolu (breadcrumb) -->
+  <div class="breadcrumb-wrapper">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../home.html">Ana Sayfa</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Ürünler</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Vega CRM</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Logo Vega Enterprise -->
+  <section class="py-5 bg-white text-center">
+    <div class="container" data-aos="fade-up">
+      <img src="../img/logo-b.svg" alt="Logo Vega Enterprise" class="img-fluid mb-3" style="max-height: 80px;">
+      <img src="../img/logo-b.svg" alt="Vega Core ERP" class="img-fluid mb-3" style="max-height: 80px;">
+    </div>
+  </section>
+
+  <!-- Ana Başlık -->
+  <section class="py-4 bg-white">
+    <div class="container text-center" data-aos="fade-up">
+      <h2 class="fw-bold mb-4" style="color: #1d2b41;">Vega CRM (Customer Relationship Management)</h2>
+      <h4 class="fw-bold text-info">Müşteri İlişkilerinde Geleceği Yönetin, Bugünü Kazanın!</h4>
+    </div>
+  </section>
+
+  <!-- Satış Ekipleri İçin -->
+  <section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h3 class="fw-bold" style="color: #1d2b41;">SATIŞ EKİPLERİ İÇİN: İYİDEN MÜKEMMELE GİDEN YOL 'Vega CRM' İLE BAŞLAR.</h3>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-cart-check fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Satış</h5>
+            <p class="text-secondary small">Uçtan uca satış sürecinizi yönetin ve iyileştirin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-megaphone fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Pazarlama</h5>
+            <p class="text-secondary small">Potansiyel müşterilerinizi değerlendirin, etkinliklerinizi planlayın ve yönetin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-people fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Müşteri</h5>
+            <p class="text-secondary small">Müşteri işlemlerinizi tek ekrandan kolayca yönetin, verimliliği artırın.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-cpu fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Yapay Zeka</h5>
+            <p class="text-secondary small">Müşteri etkileşimlerini optimize edin, veri analitiğiyle içgörüler elde edin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-hand-thumbs-up fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Pratik Kullanım</h5>
+            <p class="text-secondary small">Takvim ve aktivite yönetimi, iş kuyrukları ve dinamik panolarla iş süreçlerinizi organize edin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-link-45deg fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Entegrasyonlar</h5>
+            <p class="text-secondary small">Entegre sistemlerin müşteri verileriyle kusursuz iletişimine tanık olun.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-phone fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Mobil</h5>
+            <p class="text-secondary small">Müşteri işlemlerinizi ofise bağlı kalmadan, dilediğiniz zaman ve yerden mobil cihazlar üzerinden güvenle yönetin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100 text-center">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-sliders fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Özel Yapı</h5>
+            <p class="text-secondary small">Vega CRM, esnek ve modüler yapısıyla size özel çalışır, iş yapış şeklinize kusursuz uyum sağlar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özellikler -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold" style="color: #1d2b41;">Özellikler</h2>
+        <div class="mx-auto mt-3" style="width: 50px; height: 3px; background-color: #0dcaf0;"></div>
+        <p class="text-secondary mt-3 w-75 mx-auto">İş akışını kolaylaştırmak, fırsatları izlemek, sözleşmeleri yönetmek ve ekip performansını optimize etmek için tasarlanmış güçlü araçlarla satışlarınızı ve iş süreçlerinizi geliştirin.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-kanban fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">İş Süreci</h5>
+            <p class="text-secondary small">Fırsatın doğduğu andan işin detaylı tanımına, teklif vermeye ve satışın tamamlanmasına kadar tüm süreci yönetin. Sipariş almak veya oluşan fırsatları takip etmek artık çok kolay.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-calendar-check fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Aktivite Yöneticisi</h5>
+            <p class="text-secondary small">Satış ekipleriniz için ziyaretler planlayın, müşterilerinizle e-posta yazışmalarınızı ve telefon görüşmelerinizi gerçekleştirin, müşterilerinizi her zaman hatırlayın ve takip edin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-graph-up-arrow fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Satış Takibi</h5>
+            <p class="text-secondary small">Satış fırsatınızı tüm detaylarıyla tanımlayın. Müşterinin ihtiyaçlarını, sunabileceğiniz ürün ve hizmetleri takip edin. Fırsatı kazanma olasılığınızı izleyin ve harekete geçin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-bullseye fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Hedef Yöneticisi</h5>
+            <p class="text-secondary small">Satış ekipleriniz için yıllık kotalar oluşturun ve motivasyonlarını korumak için hedeflerini belirleyin. Mevcut satışları artırmak, ürün ve hizmetleri çapraz satmak için hedeflerinizi takip edin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #1d2b41; width: 60px; height: 60px;">
+              <i class="bi bi-file-earmark-text fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Teklif Şablonları</h5>
+            <p class="text-secondary small">Hazır teklif şablonlarını kullanarak ürün ve hizmetlerinizi müşterilerinize kolayca iletin. Tekliflerinizi PDF olarak kaydedin ve CRM'de saklayın. Şirket logonuzu içeren farklı teklif formatlarını keşfedin.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="dimension-card p-4 rounded-4 shadow-sm h-100">
+            <div class="icon-box mb-3 d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: #0dcaf0; width: 60px; height: 60px;">
+              <i class="bi bi-box-seam fs-4"></i>
+            </div>
+            <h5 class="fw-bold mb-2" style="color: #1d2b41;">Sipariş Yönetimi</h5>
+            <p class="text-secondary small">Olumlu sonuçlanan satış fırsatlarınızı anında siparişe dönüştürerek, müşteri taleplerini hızlı ve düzenli şekilde kayda alın; satış süreçlerinizde tam kontrol sağlayın.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avantajlar -->
+  <section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold" style="color: #1d2b41;">Vega CRM Sistemimizin Sunduğu Başlıca Avantajlar</h2>
+        <div class="mx-auto mt-3" style="width: 50px; height: 3px; background-color: #0dcaf0;"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="advantage-item">
+            <h6><i class="bi bi-check-circle-fill text-info me-2"></i>Uçtan Uca Satış Yönetimi</h6>
+            <p>Fırsat oluşturmadan siparişe kadar tüm satış sürecini tek platformda yönetin.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+          <div class="advantage-item">
+            <h6><i class="bi bi-check-circle-fill text-info me-2"></i>Mobil Erişim</h6>
+            <p>Ofise bağlı kalmadan, dilediğiniz zaman ve yerden mobil cihazlar üzerinden müşteri işlemlerinizi yönetin.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="advantage-item">
+            <h6><i class="bi bi-check-circle-fill text-info me-2"></i>Yapay Zeka Desteği</h6>
+            <p>Müşteri etkileşimlerini optimize edin, veri analitiğiyle içgörüler elde edin ve satış fırsatlarını artırın.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="250">
+          <div class="advantage-item">
+            <h6><i class="bi bi-check-circle-fill text-info me-2"></i>Esnek ve Modüler Yapı</h6>
+            <p>İş yapış şeklinize kusursuz uyum sağlayan, size özel çalışan esnek ve modüler CRM yapısı.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim çağrısı (telefon ve bilgiler) -->
+  <section class="cta-banner py-5" style="background: linear-gradient(135deg, #09213d 0%, #1d2b41 100%);">
+    <div class="container text-center" data-aos="fade-up">
+      <h2 class="text-white fw-bold mb-3">Size İşinizin Geleceğini Göstermemize İzin Verin!</h2>
+      <a href="tel:+902120000000" class="text-decoration-none">
+        <h3 class="text-info fw-bold"><i class="bi bi-telephone-fill me-2"></i>0212 000 00 00</h3>
+      </a>
+    </div>
+  </section>
+
+  <!-- Sayfa altbilgisi ve bağlantılar -->
+  <footer class="py-5 text-white">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-2 col-md-6">
+          <img src="../img/logo-b.svg" alt="Vega" class="footer-logo mb-3">
+          <p class="text-secondary small">Vega Dijital, kurumsal ERP çözümleri ve dijital dönüşümde işletmenizin teknoloji ortağıdır.</p>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5 class="fw-bold mb-3 footer-heading">Bizi Tanıyın</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="../hakkimizda/index.html">Hakkımızda</a></li>
+            <li><a href="../hakkimizda/vega-dijital-donusum-ofisi.html">Vega Dijital Dönüşüm Ofisi</a></li>
+            <li><a href="../hakkimizda/dijital-donusum-yaklasimimiz.html">Dijital Dönüşüm Yaklaşımımız</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="fw-bold mb-3 footer-heading">Çözümlerimiz</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="masraf-pdks.html">Masraf & PDKS</a></li>
+            <li><a href="b2b-business-to-business.html">B2B</a></li>
+            <li><a href="vega-core-erp.html">Vega Core ERP</a></li>
+            <li><a href="vega-enterprise-erp.html">Vega Enterprise ERP</a></li>
+            <li><a href="smart-depo-yonetim-sistemi.html">Smart Depo</a></li>
+            <li><a href="report-center.html">Report Center</a></li>
+            <li><a href="vega-crm.html">Vega CRM</a></li>
+            <li><a href="pm-process-management.html">PM</a></li>
+            <li><a href="vega-kep-ik.html">Vega KEP İK</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="fw-bold mb-3 footer-heading">Dijital Dönüşümün 6 Boyutu</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="../dijital-donusum/pazarlamanin-dijital-donusumu.html">Pazarlama</a></li>
+            <li><a href="../dijital-donusum/sureclerin-dijital-donusumu.html">Süreçler</a></li>
+            <li><a href="../dijital-donusum/insanin-donusumu.html">İnsan</a></li>
+            <li><a href="../dijital-donusum/stratejinin-dijital-donusumu.html">Strateji</a></li>
+            <li><a href="../dijital-donusum/teknoloji-altyapisinin-donusumu.html">Teknoloji</a></li>
+            <li><a href="../dijital-donusum/calistaylar-ve-fikir-atolyeleri.html">Çalıştaylar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5 class="fw-bold mb-3 footer-heading">İletişim</h5>
+          <ul class="list-unstyled footer-contact small text-secondary">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-info me-2"></i>Örnek Mahallesi, Teknoloji Cad. No:1, Kat:1-5, Şişli/İstanbul</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-info me-2"></i><a href="mailto:info@vegadijital.com" class="text-secondary">info@vegadijital.com</a></li>
+            <li><i class="bi bi-telephone-fill text-info me-2"></i>+90 (212) 000 00 00</li>
+          </ul>
+          <div class="footer-social-icons d-flex gap-3 mt-3 flex-wrap">
+            <a href="https://www.instagram.com/vegadijital/" target="_blank" class="social-icon si-instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://x.com/vegadijital" target="_blank" class="social-icon si-x"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com/vegadijital" target="_blank" class="social-icon si-facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.linkedin.com/company/vega-dijital/" target="_blank" class="social-icon si-linkedin"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.youtube.com/@vegadijital" target="_blank" class="social-icon si-youtube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-5 pt-3 border-top border-secondary border-opacity-25">
+        <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <p class="text-secondary small mb-0">© Tüm hakları saklıdır. – Vega Dijital, Türkiye</p>
+          <div class="d-flex gap-3">
+            <a href="../cerez-politikasi.html" class="text-secondary small text-decoration-none">Çerez Politikası</a>
+            <a href="../kvkk-aydinlatma-metni.html" class="text-secondary small text-decoration-none">K.V.K.K. Aydınlatma Metni</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollToTop" class="scroll-to-top" title="Yukarı Çık"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    window.addEventListener('scroll', () => {
+      scrollToTopBtn.classList.toggle('visible', window.scrollY > 200);
+    });
+    scrollToTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const duration = 1000;
+      const startPosition = window.scrollY;
+      const startTime = performance.now();
+      function animate(currentTime) {
+        const timeElapsed = currentTime - startTime;
+        const run = easeInOutQuad(timeElapsed, startPosition, -startPosition, duration);
+        window.scrollTo(0, run);
+        if (timeElapsed < duration) requestAnimationFrame(animate);
+      }
+      function easeInOutQuad(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t + b;
+        t--;
+        return -c / 2 * (t * (t - 2) - 1) + b;
+      }
+      requestAnimationFrame(animate);
+    });
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      const percent = document.getElementById("loaderPercent");
+      const bar = document.getElementById("loaderBarFill");
+      let value = 0;
+      const interval = setInterval(() => {
+        value += 3;
+        if (value >= 100) {
+          value = 100;
+          percent.textContent = value;
+          bar.style.width = value + "%";
+          clearInterval(interval);
+          setTimeout(() => {
+            loader.classList.add("hide");
+            loader.addEventListener("transitionend", () => {
+              AOS.init({ once: false, mirror: true, offset: 120, duration: 800 });
+              AOS.refresh();
+            }, { once: true });
+          }, 500);
+          return;
+        }
+        percent.textContent = value;
+        bar.style.width = value + "%";
+      }, 25);
+    });
+  </script>
+</body>
+</html>

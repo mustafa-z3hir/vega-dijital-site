@@ -1,0 +1,25 @@
+# NOT: Bu dosya XAMPP'ta klasor adi "vega-site" oldugu icin o adla ayarlandi.
+# Canli sunucuya (gercek vegadijital.com) tasirken, site domain'in KOKUNDE
+# calisacaksa asagidaki tum "/vega-site/" yollarini "/" ile degistirin.
+# Linux sunucular buyuk/kucuk harfe duyarlidir; XAMPP'ta (Windows) bu fark
+# gorulmez ama canlida 404 sayfasinin calismamasina sebep olur.
+
+Options -Indexes
+
+ErrorDocument 404 /vega-site/404.html
+ErrorDocument 503 /vega-site/503.html
+ErrorDocument 403 /vega-site/403.html
+ErrorDocument 500 /vega-site/500.html
+ErrorDocument 401 /vega-site/401.html
+DirectoryIndex index.php index.html home.html
+
+RewriteEngine On
+RewriteBase /vega-site/
+
+# Route the root and home.html to index.php so maintenance works consistently
+RewriteRule ^(pkfsite\.html)?$ index.php [L]
+
+# Static assets and backend paths should not be rewritten
+RewriteCond %{REQUEST_URI} !^/vega-site/(admin|api|includes|uploads|img|backups|cache)/ [NC]
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|eot)$ [NC]
+RewriteRule ^(.+\.html)$ maintenance_check.php?file=$1 [L,QSA]

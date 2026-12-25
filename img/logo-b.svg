@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2542 500">
+  <defs>
+    <linearGradient id="markGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(20,40)">
+    <polygon points="210,0 420,120 420,300 210,420 0,300 0,120" fill="url(#markGrad2)"/>
+    <path d="M 90 140 L 210 340 L 330 140 L 270 140 L 210 245 L 150 140 Z" fill="#ffffff"/>
+  </g>
+  <text x="500" y="255" font-family="Arial, Helvetica, sans-serif" font-size="185" font-weight="700" fill="#ffffff">VEGA</text>
+  <text x="1180" y="255" font-family="Arial, Helvetica, sans-serif" font-size="185" font-weight="400" fill="#5eead4">DİJİTAL</text>
+  <text x="500" y="330" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="400" fill="#cbd5e1" letter-spacing="6">TEKNOLOJİ &amp; YAZILIM</text>
+</svg>
